@@ -1,0 +1,146 @@
+VS code - Terminal
+
+pip install flask
+pip show flask
+
+---Create--
+
+
+code .
+
+3. app.py
+
+from flask import Flask
+
+app = Flask(__name__)
+
+
+@app.route('/')
+def home():
+    return '<h1 style="color:blue; text-align:center;">🚀 Welcome to My First Flask App!</h1>'
+
+
+if __name__ == '__main__':
+    app.run(debug=True)
+
+4. python app.py
+
+5. https.......
+
+--------------------
+
+
+app.py
+
+from flask import Flask, render_template_string
+
+app = Flask(__name__)
+
+HTML_PAGE = """
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Flask Demo</title>
+  <style>
+    body {
+      background: linear-gradient(to right, #ff758c, #ff7eb3);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: white;
+      text-align: center;
+      padding-top: 100px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 15px;
+      width: 50%;
+      margin: auto;
+      padding: 30px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🚀 Welcome to My First Flask App!</h1>
+    <p>This app is built and running directly from VS Code.</p>
+  </div>
+</body>
+</html>
+"""
+
+@app.route('/')
+def home():
+    return render_template_string(HTML_PAGE)
+
+if __name__ == '__main__':
+    app.run(debug=True)
+
+
+
+
+------------
+
+4. requirements.txt
+Flask==2.2.5
+
+--->  pip install -r requirements.txt
+
+5. Dockerfile
+
+# Use a slim Python base image
+FROM python:3.9-slim
+
+# Improve logging & disable bytecode files
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+# Copy requirements and install first for caching
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy app code
+COPY . .
+
+# Expose the port Flask listens on
+EXPOSE 5000
+
+# Run the app
+CMD ["python", "app.py"]
+
+
+
+6.
+docker build -t flask-docker-app:latest .
+
+docker images | grep flask-docker-app
+
+
+If image already exisit : docker rm -f flaskapp
+
+docker run --name flaskapp -p 5000:5000 -d flask-docker-app:latest
+
+if face error realted to confilcts(i.e it already exists) use the below code:
+docker stop flaskapp2
+docker rm flaskapp2
+# or forcibly remove if running
+docker rm -f flaskapp2
+
+docker logs -f flaskapp
+
+docker login
+vaisnavei@karunya.edu.in
+password
+
+docker tag flask-docker-app:latest vaisnave/flask-docker-app:latest
+
+docker push vaisnave/flask-docker-app:latest
+---
+docker pull vaisnave/flask-docker-app:latest
+
+if error realted to conflicts : docker stop flaskapp
+
+ docker rm flaskapp
+
+docker run -d --name flaskapp -p 5050:5000 vaisnave/flask-docker-app:latest

@@ -1,0 +1,39 @@
+
+# Step 1: Open PowerShell (not Command Prompt)
+
+# Step 2: Create Jenkins project directory
+New-Item -ItemType Directory -Force -Path "$HOME\jenkins-static-site" | Out-Null
+Set-Location "$HOME\jenkins-static-site"
+
+# Step 3: Create docker-compose.yml file
+notepad docker-compose.yml
+
+# Paste the following content into docker-compose.yml and save it:
+# -------------------------------------------------
+# version: '3.8'
+# services:
+#   jenkins:
+#     image: jenkins/jenkins:lts
+#     container_name: jenkins
+#     restart: unless-stopped
+#     ports:
+#       - "8080:8080"
+#       - "50000:50000"
+#     volumes:
+#       - jenkins_home:/var/jenkins_home
+#
+# volumes:
+#   jenkins_home:
+# -------------------------------------------------
+
+# Step 4: Start Jenkins container
+docker-compose up -d
+
+# Step 5: Verify running containers
+docker ps
+
+# Step 6: Access Jenkins in your browser
+# http://localhost:8080
+
+# Step 7: Retrieve Jenkins admin password
+docker exec -it jenkins cat /var/jenkins_home/secrets/initialAdminPassword
