@@ -1,0 +1,16 @@
+Exercise 2: Docker Basics
+
+This exercise covers fundamental Docker concepts and commands.
+
+Prerequisites:
+- Docker installed on your system
+- Basic command line knowledge
+
+Topics to be covered:
+1. Docker installation and setup
+2. Basic Docker commands
+3. Working with Docker images
+4. Running containers
+5. Container management
+
+Instructions will be added here.
