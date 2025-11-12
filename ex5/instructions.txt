@@ -1,0 +1,17 @@
+Exercise 5: Advanced Docker and Container Orchestration
+
+This exercise covers advanced Docker concepts and container orchestration.
+
+Prerequisites:
+- Completed previous exercises (ex2, ex3, ex4)
+- Docker and Docker Compose installed
+- Basic understanding of containers
+
+Topics to be covered:
+1. Docker Compose multi-container applications
+2. Container networking
+3. Volume management
+4. Docker best practices
+5. Container orchestration basics
+
+Instructions will be added here.
